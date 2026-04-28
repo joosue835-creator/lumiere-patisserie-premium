@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-brand-cream: #FDFCFB; /* Even cleaner */
+  --color-brand-beige: #F5F2EF;
+  --color-brand-brown: #1A1817; 
+  --color-brand-bronze: #8D775F; 
+  --color-brand-gold: #BC9F79;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-brand-brown font-sans font-light antialiased selection:bg-brand-brown selection:text-brand-cream;
+    letter-spacing: -0.01em;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-medium tracking-tight leading-[1.1];
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+.editorial-grid {
+  @apply grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10;
+}
+
+.glass-nav {
+  @apply bg-brand-cream/80 backdrop-blur-2xl border-b border-brand-brown/5;
+}
+
+.hover-lift {
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-0.75rem);
+}
+
+.link-underline {
+  @apply relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-brand-bronze after:transition-all after:duration-700 hover:after:w-full;
+}
+
+/* Custom smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+.text-reveal {
+  @apply overflow-hidden;
+}
+
+.serif-italic {
+  @apply font-serif italic font-normal;
+}
